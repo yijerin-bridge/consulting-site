@@ -103,21 +103,35 @@ if (contactForm) {
         e.preventDefault();
 
         const formData = new FormData(contactForm);
-        const data = Object.fromEntries(formData);
-
-        // Show success message
         const btn = contactForm.querySelector('button[type="submit"]');
         const originalText = btn.textContent;
-        btn.textContent = '신청이 완료되었습니다!';
-        btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+        btn.textContent = '전송 중...';
         btn.disabled = true;
 
-        setTimeout(() => {
-            btn.textContent = originalText;
-            btn.style.background = '';
-            btn.disabled = false;
+        fetch('https://formsubmit.co/ajax/yijerin@gmail.com', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            btn.textContent = '신청이 완료되었습니다!';
+            btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
             contactForm.reset();
-        }, 3000);
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '';
+                btn.disabled = false;
+            }, 3000);
+        })
+        .catch(error => {
+            btn.textContent = '전송 실패 - 다시 시도해주세요';
+            btn.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '';
+                btn.disabled = false;
+            }, 3000);
+        });
     });
 }
 
