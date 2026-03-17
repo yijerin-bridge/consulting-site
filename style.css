@@ -1689,6 +1689,17 @@ a.ai-product {
     margin-bottom: 4px;
 }
 
+.portfolio-type {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(99, 102, 241, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
 .portfolio-status {
     display: block;
     font-size: 12px;
